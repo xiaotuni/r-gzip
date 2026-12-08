@@ -2,7 +2,43 @@
 
 免费、无广告的跨平台图形压缩工具。Windows / macOS / Linux 同源构建。
 
-> 本仓库**只发布安装包与更新清单，不含源码**。源码在 [GitLab](https://gitlab.com/xiaotuni/go-gzip)。
+## 界面
+
+<p align="center">
+  <img src="assets/screens/main-list.png" width="860" alt="主界面：目录树 + 文件列表 + 详细信息">
+</p>
+
+<p align="center"><sub>主界面 · 左侧目录树、按类型着色的文件列表、底部详细信息</sub></p>
+
+<p align="center">
+  <img src="assets/screens/context-menu.png" width="860" alt="右键菜单：打开 / 解压 / 压缩 / 复制剪切 / 重命名 / 删除">
+</p>
+
+<p align="center"><sub>右键菜单 · 打开、内部查看、解压到指定文件夹、添加到压缩包、密码、复制剪切、重命名、删除</sub></p>
+
+<p align="center">
+  <img src="assets/screens/dark-mode.png" width="860" alt="深色模式">
+</p>
+
+<p align="center"><sub>深色模式</sub></p>
+
+<p align="center">
+  <img src="assets/screens/compress-settings.png" width="860" alt="设置 · 压缩">
+</p>
+
+<p align="center"><sub>设置 · 压缩密码、压缩格式、压缩方式</sub></p>
+
+<p align="center">
+  <img src="assets/screens/update-settings.png" width="860" alt="设置 · 集成：软件更新与自定义更新地址">
+</p>
+
+<p align="center"><sub>设置 · 集成：当前版本、检查更新、启动自动检查、自定义更新地址</sub></p>
+
+<p align="center">
+  <img src="assets/screens/about.png" width="620" alt="关于：版本号与打赏二维码">
+</p>
+
+<p align="center"><sub>关于 · 版本号与打赏入口</sub></p>
 
 ## 下载
 
