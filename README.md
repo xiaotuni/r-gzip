@@ -1,5 +1,7 @@
 # r-gzip
 
+**简体中文** | [English](README.en.md)
+
 免费、无广告的跨平台图形压缩工具。Windows / macOS / Linux 同源构建。
 
 ## 界面
