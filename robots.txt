@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xiaotuni.github.io/r-gzip/sitemap.xml
