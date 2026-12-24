@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="r-gzip — 免费、无广告的跨平台图形压缩解压工具，Rust + Tauri 2 全原生内核，支持 zip / 7z / tar 读写与 RAR 只读解压。">
+  <meta name="theme-color" content="#1677ff">
+  <title>r-gzip · 免费跨平台压缩解压工具</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/icon.png" alt="r-gzip logo">
+        <span>r-gzip</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features" data-zh="功能特性" data-en="Features">功能特性</a>
+        <a href="#formats" data-zh="格式支持" data-en="Formats">格式支持</a>
+        <a href="#screenshots" data-zh="界面预览" data-en="Screenshots">界面预览</a>
+        <a href="#download" data-zh="下载" data-en="Download">下载</a>
+        <a href="#support" data-zh="支持作者" data-en="Support">支持作者</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="langBtn" class="lang-btn" type="button" aria-label="Switch language">EN</button>
+        <a class="nav-gh" href="https://gitlab.com/xiaotuni/go-gzip" target="_blank" rel="noopener" data-zh="源码" data-en="Source">源码</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="pill" data-zh="v0.1.0 已发布 · 开源内核 · 完全免费" data-en="v0.1.0 released · Open core · Free forever">v0.1.0 已发布 · 开源内核 · 完全免费</div>
+          <h1 data-zh="把压缩这件小事，做得干净利落" data-en="Archiving, done cleanly and quietly">把压缩这件小事，做得干净利落</h1>
+          <p class="lead" data-zh="免费、无广告、不弹窗的跨平台图形压缩工具。Rust 全原生内核 + Tauri 2，Windows / macOS / Linux 同源构建，zip / 7z / tar 读写、RAR 只读解压，中文文件名不再乱码。" data-en="A free, ad-free cross-platform archive manager. Native Rust core with Tauri 2, one codebase for Windows, macOS and Linux. Read & write zip / 7z / tar, read-only RAR, and proper Chinese filename support.">免费、无广告、不弹窗的跨平台图形压缩工具。Rust 全原生内核 + Tauri 2，Windows / macOS / Linux 同源构建，zip / 7z / tar 读写、RAR 只读解压，中文文件名不再乱码。</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#download" data-zh="立即下载" data-en="Download now">立即下载</a>
+            <a class="btn btn-ghost" href="#features" data-zh="了解功能" data-en="Explore features">了解功能</a>
+          </div>
+          <div class="platforms">
+            <span>Windows 10 / 11</span><span>macOS 11+</span><span>Linux</span>
+            <span class="dot">·</span>
+            <span data-zh="安装包约 6 MB" data-en="~6 MB installer">安装包约 6 MB</span>
+          </div>
+        </div>
+        <div class="hero-shot">
+          <div class="window">
+            <div class="window-bar"><span></span><span></span><span></span><em>r-gzip</em></div>
+            <img src="assets/main-list.png" alt="r-gzip main interface">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 data-zh="为真实场景打磨" data-en="Built for everyday use">为真实场景打磨</h2>
+          <p data-zh="不依赖任何外挂压缩命令行程序，核心能力全部原生实现。" data-en="No external compression binaries. Everything is implemented natively.">不依赖任何外挂压缩命令行程序，核心能力全部原生实现。</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="ico">🗜️</div>
+            <h3 data-zh="全格式覆盖" data-en="Wide format support">全格式覆盖</h3>
+            <p data-zh="zip / 7z / tar（gz、bz2、xz、zst）读写，RAR4/RAR5 只读解压，分卷包与密码归档一并支持。" data-en="Read and write zip / 7z / tar (gz, bz2, xz, zst); read-only RAR4/RAR5, split volumes and encrypted archives.">zip / 7z / tar（gz、bz2、xz、zst）读写，RAR4/RAR5 只读解压，分卷包与密码归档一并支持。</p>
+          </article>
+          <article class="card">
+            <div class="ico">汉</div>
+            <h3 data-zh="中文名不乱码" data-en="No more mojibake">中文名不乱码</h3>
+            <p data-zh="自动识别 GBK / CP936 老式 zip 文件名，界面也可手动切换编码重新解析；新建 zip 主动写 UTF-8 标志。" data-en="Auto-detects GBK / CP936 filenames in legacy zip files, with manual override in the UI; new zip archives always carry the UTF-8 flag.">自动识别 GBK / CP936 老式 zip 文件名，界面也可手动切换编码重新解析；新建 zip 主动写 UTF-8 标志。</p>
+          </article>
+          <article class="card">
+            <div class="ico">🛡️</div>
+            <h3 data-zh="安全与大文件" data-en="Safe & streaming">安全与大文件</h3>
+            <p data-zh="所有解压路径经 safe_join 白名单校验防目录穿越；全流式处理，4GB+ 大文件与海量条目不 OOM。" data-en="Every extracted path passes safe_join validation against Zip Slip; streaming processing keeps memory flat on 4GB+ archives.">所有解压路径经 safe_join 白名单校验防目录穿越；全流式处理，4GB+ 大文件与海量条目不 OOM。</p>
+          </article>
+          <article class="card">
+            <div class="ico">📄</div>
+            <h3 data-zh="内部查看与编辑" data-en="Built-in viewer">内部查看与编辑</h3>
+            <p data-zh="按内容识别文本与图片，无需解压即可预览、查找，5 MB 以内文本可直接编辑并写回归档或磁盘。" data-en="Content-based detection of text and images. Preview, search, and edit files under 5 MB directly inside the archive.">按内容识别文本与图片，无需解压即可预览、查找，5 MB 以内文本可直接编辑并写回归档或磁盘。</p>
+          </article>
+          <article class="card">
+            <div class="ico">🖼️</div>
+            <h3 data-zh="图片与 PDF 压缩" data-en="Image & PDF compression">图片与 PDF 压缩</h3>
+            <p data-zh="批量压缩 JPEG / PNG / WebP 等图片与 PDF 文档，可调质量与尺寸，压缩前后一目了然。" data-en="Batch-compress JPEG / PNG / WebP images and PDF documents with adjustable quality and dimensions.">批量压缩 JPEG / PNG / WebP 等图片与 PDF 文档，可调质量与尺寸，压缩前后一目了然。</p>
+          </article>
+          <article class="card">
+            <div class="ico">✨</div>
+            <h3 data-zh="顺手的交互" data-en="Thoughtful UX">顺手的交互</h3>
+            <p data-zh="目录树同步、右键菜单、框选批量操作、回收站删除、深浅色主题、中英双语与带验签的应用内升级。" data-en="Synced folder tree, context menu, marquee selection, recycle-bin deletion, dark mode, bilingual UI and signature-verified auto-update.">目录树同步、右键菜单、框选批量操作、回收站删除、深浅色主题、中英双语与带验签的应用内升级。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="formats" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 data-zh="格式支持一览" data-en="Format matrix">格式支持一览</h2>
+          <p data-zh="扩展名优先、文件头魔数兜底，后缀被改错也能识别。" data-en="Extension first, magic-number fallback — even mislabeled files are detected.">扩展名优先、文件头魔数兜底，后缀被改错也能识别。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th data-zh="格式" data-en="Format">格式</th>
+              <th data-zh="解压" data-en="Extract">解压</th>
+              <th data-zh="压缩" data-en="Create">压缩</th>
+              <th data-zh="说明" data-en="Notes">说明</th>
+            </tr></thead>
+            <tbody>
+              <tr><td>zip / zipx</td><td class="yes">✓</td><td class="yes">✓</td><td data-zh="Deflate / Zstd / AES-256 / zip64" data-en="Deflate / Zstd / AES-256 / zip64">Deflate / Zstd / AES-256 / zip64</td></tr>
+              <tr><td>7z</td><td class="yes">✓</td><td class="yes">✓</td><td data-zh="LZMA / LZMA2 / 固实块 / AES-256" data-en="LZMA / LZMA2 / solid blocks / AES-256">LZMA / LZMA2 / 固实块 / AES-256</td></tr>
+              <tr><td>tar + gz / bz2 / xz / zst</td><td class="yes">✓</td><td class="yes">✓</td><td data-zh="保留 Unix 权限与符号链接" data-en="Preserves Unix modes and symlinks">保留 Unix 权限与符号链接</td></tr>
+              <tr><td>rar / rar5</td><td class="yes">✓</td><td class="no">—</td><td data-zh="仅只读解压（算法专有，不创建 RAR）" data-en="Read-only (proprietary algorithm; no RAR creation)">仅只读解压（算法专有，不创建 RAR）</td></tr>
+              <tr><td data-zh="分卷 zip / 7z / rar" data-en="Split zip / 7z / rar">分卷 zip / 7z / rar</td><td class="yes">✓</td><td class="no">—</td><td data-zh="虚拟拼接流，缺卷即时报错" data-en="Virtual concatenation, deterministic missing-part error">虚拟拼接流，缺卷即时报错</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 data-zh="界面预览" data-en="Screenshots">界面预览</h2>
+          <p data-zh="左侧目录树、按类型着色的列表、右键菜单、压缩设置与深色模式。" data-en="Folder tree, color-coded list, context menu, compression settings and dark mode.">左侧目录树、按类型着色的列表、右键菜单、压缩设置与深色模式。</p>
+        </div>
+        <div class="gallery">
+          <button type="button" class="shot" data-full="assets/main-list.png"><img src="assets/main-list.png" alt="Main list"><span data-zh="主界面" data-en="Main window">主界面</span></button>
+          <button type="button" class="shot" data-full="assets/context-menu.png"><img src="assets/context-menu.png" alt="Context menu"><span data-zh="右键菜单" data-en="Context menu">右键菜单</span></button>
+          <button type="button" class="shot" data-full="assets/dark-mode.png"><img src="assets/dark-mode.png" alt="Dark mode"><span data-zh="深色模式" data-en="Dark mode">深色模式</span></button>
+          <button type="button" class="shot" data-full="assets/compress-settings.png"><img src="assets/compress-settings.png" alt="Compression settings"><span data-zh="压缩设置" data-en="Compression settings">压缩设置</span></button>
+          <button type="button" class="shot" data-full="assets/update-settings.png"><img src="assets/update-settings.png" alt="Update settings"><span data-zh="应用内升级" data-en="Auto-update">应用内升级</span></button>
+          <button type="button" class="shot" data-full="assets/about.png"><img src="assets/about.png" alt="About"><span data-zh="关于" data-en="About">关于</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 data-zh="下载 r-gzip" data-en="Download r-gzip">下载 r-gzip</h2>
+          <p data-zh="免费、无广告、无需注册。安装包由 minisign 签名，应用内升级会先验签再安装。" data-en="Free, no ads, no sign-up. Installers are minisign-signed and updates are verified before installing.">免费、无广告、无需注册。安装包由 minisign 签名，应用内升级会先验签再安装。</p>
+        </div>
+        <div class="download-grid">
+          <div class="dl-card featured">
+            <div class="dl-os">Windows</div>
+            <div class="dl-title" data-zh="Windows 64 位安装包" data-en="Windows 64-bit installer">Windows 64 位安装包</div>
+            <div class="dl-meta">v0.1.0 · NSIS .exe · ~6 MB</div>
+            <a class="btn btn-primary" href="https://github.com/xiaotuni/r-gzip/releases/latest" target="_blank" rel="noopener" data-zh="前往下载" data-en="Get installer">前往下载</a>
+            <p class="dl-note" data-zh="需要 WebView2 Runtime（Win11 已内置）。" data-en="Requires WebView2 Runtime (built into Windows 11).">需要 WebView2 Runtime（Win11 已内置）。</p>
+          </div>
+          <div class="dl-card">
+            <div class="dl-os">macOS / Linux</div>
+            <div class="dl-title" data-zh="更多平台陆续提供" data-en="More platforms coming">更多平台陆续提供</div>
+            <div class="dl-meta" data-zh="同源构建 · 欢迎参与" data-en="Same codebase · Contributions welcome">同源构建 · 欢迎参与</div>
+            <a class="btn btn-ghost" href="https://gitlab.com/xiaotuni/go-gzip" target="_blank" rel="noopener" data-zh="查看源码与构建说明" data-en="Source & build guide">查看源码与构建说明</a>
+            <p class="dl-note" data-zh="macOS (.dmg) 与 Linux (.AppImage / .deb) 打包脚本已就绪，可按 README 自行构建。" data-en="macOS (.dmg) and Linux (.AppImage / .deb) build scripts are ready; see the README.">macOS (.dmg) 与 Linux (.AppImage / .deb) 打包脚本已就绪，可按 README 自行构建。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="section alt">
+      <div class="wrap support">
+        <div>
+          <h2 data-zh="觉得好用，请作者喝杯咖啡" data-en="Enjoying r-gzip? Buy the author a coffee">觉得好用，请作者喝杯咖啡</h2>
+          <p data-zh="r-gzip 完全免费、无广告，开发和维护全靠业余时间。如果它帮你省了一点时间，可以随意打赏支持。" data-en="r-gzip is free and ad-free, built in spare time. If it saves you a little time, any support is appreciated.">r-gzip 完全免费、无广告，开发和维护全靠业余时间。如果它帮你省了一点时间，可以随意打赏支持。</p>
+        </div>
+        <div class="pay">
+          <figure><img src="assets/wechat-pay.png" alt="WeChat Pay"><figcaption data-zh="微信" data-en="WeChat Pay">微信</figcaption></figure>
+          <figure><img src="assets/alipay-pay.png" alt="Alipay"><figcaption data-zh="支付宝" data-en="Alipay">支付宝</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-inner">
+      <div class="brand small"><img src="assets/icon.png" alt="r-gzip"><span>r-gzip</span></div>
+      <p data-zh="Rust · Tauri v2 · React · 免费跨平台压缩工具" data-en="Rust · Tauri v2 · React · Free cross-platform archive tool">Rust · Tauri v2 · React · 免费跨平台压缩工具</p>
+      <div class="foot-links">
+        <a href="https://gitlab.com/xiaotuni/go-gzip" target="_blank" rel="noopener" data-zh="源码仓库" data-en="Source (GitLab)">源码仓库</a>
+        <a href="https://github.com/xiaotuni/r-gzip/releases" target="_blank" rel="noopener" data-zh="下载发布" data-en="Releases (GitHub)">下载发布</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" class="lb-close" aria-label="Close">×</button>
+    <img src="" alt="">
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
